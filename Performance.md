@@ -7,11 +7,11 @@ Performance has been tested on MacBook Pro 2017, using Rust 1.36 and tinystr 0.1
 
 * 4 char max:
   * String: 1.0779 us
-  * TinyStr4: 47.836 ns
-  * TinyStr8: 127.37 ns
+  * TinyStr4: 25.999 ns
+  * TinyStr8: 104.81 ns
 * 8 char max:
   * String: 1.0864 us
-  * TinyStr8: 130.99 ns
+  * TinyStr8: 107.37 ns
 
 ###### to_ascii_lowercase
 
