@@ -49,6 +49,16 @@ Performance has been tested on MacBook Pro 2017, using Rust 1.36 and tinystr 0.1
   * String: 45.881 ns
   * TinyStr8: 32.094 ns
 
+###### PartialEq
+
+* 4 char max:
+  * String: 643.44 us
+  * TinyStr4: 90.233 ns
+  * TinyStr8: 90.142 ns
+* 8 char max:
+  * String: 421.27 us
+  * TinyStr8: 90.664 ns
+
 Performance vs. other small string libraries
 ---------------------------------------------------------------
 
