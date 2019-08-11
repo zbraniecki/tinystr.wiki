@@ -49,13 +49,20 @@ Performance has been tested on MacBook Pro 2017, using Rust 1.36 and tinystr 0.1
   * String: 45.881 ns
   * TinyStr8: 32.094 ns
 
-Performance vs. istring 0.1.13, smol_str 0.1.12, smallstr 0.1.0
+Performance vs. other small string libraries
 ---------------------------------------------------------------
 
+* istring 0.1.13
+* smol_str 0.1.12
+* smallstr 0.1.0
+* arraystring 0.4.11
+
 ###### FromStr
+
 * 4 char max:
   * SmolStr: 182.33 ns
   * smallstr: 12.833 ns
+  * ArrayString: 92.262 ns
   * istring: 155.55 ns
   * String: 1.0956 us
   * TinyStr4: 25.774 ns
@@ -63,8 +70,27 @@ Performance vs. istring 0.1.13, smol_str 0.1.12, smallstr 0.1.0
 * 8 char max:
   * SmolStr: 184.60 ns
   * smallstr: 12.651 ns
+  * ArrayString: 123.95 ns
   * istring: 156.42 ns
   * String: 1.0929 us
   * TinyStr8: 104.22 ns
 
-For all other operations, `SmolStr`, `smallstr` and `istring` has performance comparable to `String`.
+###### PartialEq
+
+* 4 char max:
+  * SmolStr: 1.0656 us
+  * smallstr: 723.41 ns
+  * ArrayString: 595.96 ns
+  * istring: 717.85 ns
+  * String: 643.44 us
+  * TinyStr4: 90.233 ns
+  * TinyStr8: 90.142 ns
+* 8 char max:
+  * SmolStr: 627.72 ns
+  * ArrayString: 449.90 ns
+  * smallstr: 614.21 ns
+  * istring: 396.65 ns
+  * String: 421.27 us
+  * TinyStr8: 90.664 ns
+
+For other operations, `SmolStr`, `ArrayString`, `smallstr` and `istring` have performance comparable to `String`.
