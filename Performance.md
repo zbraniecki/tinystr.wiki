@@ -106,7 +106,7 @@ Performance vs. other small string libraries
 
 * 4 char max:
   * SmolStr: 182.33 ns
-  * smallstr: 12.833 ns
+  * smallstr: 134.00 ns
   * ArrayString: 92.262 ns
   * istring: 155.55 ns
   * String: 1.0779 us
@@ -115,18 +115,22 @@ Performance vs. other small string libraries
   * TinyStr16 115.47 ns
 * 8 char max:
   * SmolStr: 184.60 ns
-  * smallstr: 12.651 ns
+  * smallstr:  134.95 ns
   * ArrayString: 123.95 ns
   * istring: 156.42 ns
   * String: 1.0864 us
   * TinyStr8: 101.77 ns
   * TinyStr16 119.43 ns
+* 16 char max:
+  * smallstr:  185.32 ns
+  * String: 1.0810 us
+  * TinyStr16 122.64 ns
 
 ###### PartialEq
 
 * 4 char max:
   * SmolStr: 1.0656 us
-  * smallstr: 723.41 ns
+  * smallstr: 741.71 ns
   * ArrayString: 595.96 ns
   * istring: 717.85 ns
   * String: 659.48 us
@@ -136,10 +140,14 @@ Performance vs. other small string libraries
 * 8 char max:
   * SmolStr: 627.72 ns
   * ArrayString: 449.90 ns
-  * smallstr: 614.21 ns
+  * smallstr: 540.61 ns
   * istring: 396.65 ns
-  * String: 1.0864 us
+  * String: 433.12 ns
   * TinyStr8: 101.77 ns
   * TinyStr16 119.43 ns
+* 16 char max:
+  * smallstr:  435.17 ns
+  * String: 380.83 ns
+  * TinyStr16: 147.61 ns
 
 For other operations, `SmolStr`, `ArrayString`, `smallstr` and `istring` have performance comparable to `String`.
