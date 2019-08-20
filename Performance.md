@@ -5,149 +5,76 @@ Performance has been tested on MacBook Pro 2017, using Rust 1.37 and tinystr 0.2
 
 ###### FromStr
 
-* 4 char max:
-  * String: 1.0779 us
-  * TinyStr4: 31.509 ns
-  * TinyStr8: 98.667 ns
-  * TinyStr16 115.47 ns
-* 8 char max:
-  * String: 1.0864 us
-  * TinyStr8: 101.77 ns
-  * TinyStr16 119.43 ns
-* 16 char max:
-  * String: 1.0810 us
-  * TinyStr16 122.64 ns
+| Char Limit  |   String  |  TinyStr4 |  TinyStr8 | TinyStr16 |
+| ----------: | --------: | --------: | --------: | --------: |
+|          4  |  1.078 us |  31.51 ns |  98.67 ns | 115.47 ns |
+|          8  |  1.009 us |           | 101.77 ns | 119.43 ns |
+|         16  |  1.081 us |           |           | 122.64 ns |
 
 ###### to_ascii_lowercase
 
-* 4 char max:
-  * String: 1.0879 us
-  * TinyStr4: 20.696 ns
-  * TinyStr8: 26.929 ns
-  * TinyStr16 32.065 ns
-* 8 char max:
-  * String: 1.1054 us
-  * TinyStr8: 26.997 ns
-  * TinyStr16: 31.607 ns
-* 16 char max:
-  * String: 1.1238 us
-  * TinyStr16 31.722 ns
+| Char Limit  |   String  |  TinyStr4 |  TinyStr8 | TinyStr16 |
+| ----------: | --------: | --------: | --------: | --------: |
+|          4  |  1.088 us |  20.70 ns |  26.93 ns |  32.07 ns |
+|          8  |  1.105 us |           |  27.00 ns |  31.60 ns |
+|         16  |  1.238 us |           |           |  31.72 ns |
 
 ###### to_ascii_uppercase
 
-* 4 char max:
-  * String: 1.0871 us
-  * TinyStr4: 20.794 ns
-  * TinyStr8: 27.362 ns
-  * TinyStr16: 33.854 ns
-* 8 char max:
-  * String: 1.0965 us
-  * TinyStr8: 27.137 ns
-  * TinyStr16: 33.218 ns
-* 16 char max:
-  * String: 1.1088 us
-  * TinyStr16 33.187 ns
+| Char Limit  |   String  |  TinyStr4 |  TinyStr8 | TinyStr16 |
+| ----------: | --------: | --------: | --------: | --------: |
+|          4  |  1.087 us |  20.79 ns |  27.36 ns |  33.85 ns |
+|          8  |  1.097 us |           |  27.14 ns |  33.22 ns |
+|         16  |  1.109 us |           |           |  33.19 ns |
 
 ###### to_ascii_titlecase
 
-* 4 char max:
-  * String: 1.1386 us
-  * TinyStr4: 23.801 ns
-  * TinyStr8: 26.896 ns
-  * TinyStr16: 42.271 ns
-* 8 char max:
-  * String: 1.1654 us
-  * TinyStr8: 27.010 ns
-  * TinyStr16: 42.385 ns
-* 16 char max:
-  * String: 1.1730 us
-  * TinyStr16 42.154 ns
+| Char Limit  |   String  |  TinyStr4 |  TinyStr8 | TinyStr16 |
+| ----------: | --------: | --------: | --------: | --------: |
+|          4  |  1.139 us |  23.80 ns |  26.90 ns |  42.27 ns |
+|          8  |  1.165 us |           |  27.01 ns |  42.39 ns |
+|         16  |  1.173 us |           |           |  42.15 ns |
 
 ###### is_ascii_alphanumeric
 
-* 4 char max:
-  * String: 42.095 ns
-  * TinyStr4: 21.447 ns
-  * TinyStr8: 30.642 ns
-  * TinyStr16: 34.904 ns
-* 8 char max:
-  * String: 52.186 ns
-  * TinyStr8: 30.662 ns
-  * TinyStr16: 35.054 ns
-* 16 char max:
-  * String: 77.998 ns
-  * TinyStr8: 34.950 ns
+| Char Limit  |   String  |  TinyStr4 |  TinyStr8 | TinyStr16 |
+| ----------: | --------: | --------: | --------: | --------: |
+|          4  |  42.10 ns |  21.45 ns |  30.64 ns |  34.90 ns |
+|          8  |  52.19 ns |           |  30.66 ns |  35.05 ns |
+|         16  |  78.00 us |           |           |  34.95 ns |
 
 ###### PartialEq
 
-* 4 char max:
-  * String: 659.48 us
-  * TinyStr4: 85.803 ns
-  * TinyStr8: 86.072 ns
-  * TinyStr16: 141.57 ns
-* 8 char max:
-  * String: 433.12 us
-  * TinyStr8: 90.790 ns
-  * TinyStr16: 146.25 ns
-* 16 char max:
-  * String: 380.83 us
-  * TinyStr16: 147.61 ns
-
+| Char Limit  |    String  |  TinyStr4 |  TinyStr8 |  TinyStr16 |
+| ----------: | ---------: | --------: | --------: | ---------: |
+|          4  |  659.48 ns |  85.80 ns |  86.07 ns |  141.57 ns |
+|          8  |  433.12 ns |           |  90.79 ns |  146.25 ns |
+|         16  |  380.83 us |           |           |  147.61 ns |
 
 Performance vs. other small string libraries
 ---------------------------------------------------------------
 
-* istring 0.1.13
-* smol_str 0.1.12
-* smallstr 0.1.0
-* arraystring 0.4.11
+|      Crate  |   Version  |
+| ----------: | ---------: |
+|    istring  |     0.1.13 |
+|   smol_str  |     0.1.12 |
+|   smallstr  |      0.1.0 |
+| arraystring |     0.4.11 |
 
 ###### FromStr
 
-* 4 char max:
-  * SmolStr: 182.33 ns
-  * smallstr: 134.00 ns
-  * ArrayString: 92.262 ns
-  * istring: 155.55 ns
-  * String: 1.0779 us
-  * TinyStr4: 31.509 ns
-  * TinyStr8: 98.667 ns
-  * TinyStr16 115.47 ns
-* 8 char max:
-  * SmolStr: 184.60 ns
-  * smallstr:  134.95 ns
-  * ArrayString: 123.95 ns
-  * istring: 156.42 ns
-  * String: 1.0864 us
-  * TinyStr8: 101.77 ns
-  * TinyStr16 119.43 ns
-* 16 char max:
-  * smallstr:  185.32 ns
-  * String: 1.0810 us
-  * TinyStr16 122.64 ns
+| Char Limit  |    SmolStr |  smallstr | ArrayString |   istring |   String |  TinyStr4 |  TinyStr8 | TinyStr16 |
+| ----------: | ---------: | --------: | ----------: | --------: | -------: | --------: | --------: | --------: |
+|          4  |  182.33 ns | 134.00 ns |    92.26 ns | 155.55 ns | 1.078 us |  31.51 ns |  98.67 ns | 115.47 ns |
+|          8  |  184.60 ns | 134.95 ns |   123.95 ns | 156.42 ns | 1.009 us |           | 101.77 ns | 119.43 ns |
+|         16  |          ? | 185.32 ns |           ? |         ? | 1.081 us |           |           | 122.64 ns |
 
 ###### PartialEq
 
-* 4 char max:
-  * SmolStr: 1.0656 us
-  * smallstr: 741.71 ns
-  * ArrayString: 595.96 ns
-  * istring: 717.85 ns
-  * String: 659.48 us
-  * TinyStr4: 85.803 ns
-  * TinyStr8: 86.072 ns
-  * TinyStr16: 141.57 ns
-* 8 char max:
-  * SmolStr: 627.72 ns
-  * ArrayString: 449.90 ns
-  * smallstr: 540.61 ns
-  * istring: 396.65 ns
-  * String: 433.12 ns
-  * TinyStr8: 101.77 ns
-  * TinyStr16 119.43 ns
-* 16 char max:
-  * smallstr:  435.17 ns
-  * String: 380.83 ns
-  * TinyStr16: 147.61 ns
+| Char Limit  |    SmolStr |  smallstr | ArrayString |   istring |    String |  TinyStr4 |  TinyStr8 | TinyStr16 |
+| ----------: | ---------: | --------: | ----------: | --------: | --------: | --------: | --------: | --------: |
+|          4  |   1.066 us | 741.71 ns |   595.96 ns | 717.85 ns | 659.48 ns |  85.80 ns |  86.07 ns | 141.57 ns |
+|          8  |  627.72 ns | 540.61 ns |   449.90 ns | 396.65 ns | 433.12 ns |           |  90.79 ns | 146.25 ns |
+|         16  |          ? | 435.17 ns |           ? |         ? | 380.83 ns |           |           | 147.61 ns |
 
 For other operations, `SmolStr`, `ArrayString`, `smallstr` and `istring` have performance comparable to `String`.
