@@ -56,12 +56,12 @@ All benchmarks use `black_box` wrapper.
 Performance vs. other small string libraries
 ---------------------------------------------------------------
 
-|      Crate  |   Version  |                                        Notes  |
-| ----------: | ---------: | --------------------------------------------: |
-|    istring  |     0.1.13 | `IString::from` has been used                 |
-|   smol_str  |     0.1.15 | `SmolStr::from` has been used                 |
-|   smallstr  |      0.1.0 | `FromStr` with `<[u8; 4/8/16]>` has been used |
-| arraystring |      0.3.0 | `FromStr` with U4/U8/U16 has been used        |
+|      Crate  |   Version  |                                         Notes  |
+| ----------: | ---------: | ---------------------------------------------: |
+|    istring  |     0.1.13 | `IString::from` and Rust Nightly has been used |
+|   smol_str  |     0.1.15 | `SmolStr::from` has been used                  |
+|   smallstr  |      0.1.0 | `FromStr` with `<[u8; 4/8/16]>` has been used  |
+| arraystring |      0.3.0 | `FromStr` with U4/U8/U16 has been used         |
 
 ###### FromStr
 
