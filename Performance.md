@@ -1,7 +1,9 @@
 Performance
 -----------
 
-Performance has been tested on MacBook Pro 2017, using Rust 1.37 and tinystr 0.2.0.
+Performance has been tested on MacBook Pro 2017, using Rust 1.38 and tinystr 0.3.2.
+
+All benchmarks use `black_box` wrapper.
 
 ###### FromStr
 
