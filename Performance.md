@@ -54,27 +54,27 @@ Performance has been tested on MacBook Pro 2017, using Rust 1.37 and tinystr 0.2
 Performance vs. other small string libraries
 ---------------------------------------------------------------
 
-|      Crate  |   Version  |
-| ----------: | ---------: |
-|    istring  |     0.1.13 |
-|   smol_str  |     0.1.12 |
-|   smallstr  |      0.1.0 |
-| arraystring |     0.4.11 |
+|      Crate  |   Version  |                                        Notes  |
+| ----------: | ---------: | --------------------------------------------: |
+|    istring  |     0.1.13 | `IString::from` has been used                 |
+|   smol_str  |     0.1.15 | `SmolStr::from` has been used                 |
+|   smallstr  |      0.1.0 | `FromStr` with `<[u8; 4/8/16]>` has been used |
+| arraystring |      0.3.0 | `FromStr` with U4/U8/U16 has been used        |
 
 ###### FromStr
 
 | Char Limit  |    SmolStr |  smallstr | ArrayString |   istring |   String |  TinyStr4 |  TinyStr8 | TinyStr16 |
 | ----------: | ---------: | --------: | ----------: | --------: | -------: | --------: | --------: | --------: |
-|          4  |  182.33 ns | 134.00 ns |    92.26 ns | 155.55 ns | 1.078 us |  31.51 ns |  98.67 ns | 115.47 ns |
-|          8  |  184.60 ns | 134.95 ns |   123.95 ns | 156.42 ns | 1.009 us |           | 101.77 ns | 119.43 ns |
-|         16  |          ? | 185.32 ns |           ? |         ? | 1.081 us |           |           | 122.64 ns |
+|          4  |  318.70 ns | 184.02 ns |   109.26 ns | 130.07 ns | 1.078 us |  31.51 ns |  98.67 ns | 115.47 ns |
+|          8  |  309.23 ns | 185.24 ns |   133.08 ns | 131.42 ns | 1.009 us |           | 101.77 ns | 119.43 ns |
+|         16  |  307.28 ns | 248.08 ns |   172.67 ns | 132.88 ns | 1.081 us |           |           | 122.64 ns |
 
 ###### PartialEq
 
 | Char Limit  |    SmolStr |  smallstr | ArrayString |   istring |    String |  TinyStr4 |  TinyStr8 | TinyStr16 |
 | ----------: | ---------: | --------: | ----------: | --------: | --------: | --------: | --------: | --------: |
-|          4  |   1.066 us | 741.71 ns |   595.96 ns | 717.85 ns | 659.48 ns |  85.80 ns |  86.07 ns | 141.57 ns |
-|          8  |  627.72 ns | 540.61 ns |   449.90 ns | 396.65 ns | 433.12 ns |           |  90.79 ns | 146.25 ns |
-|         16  |          ? | 435.17 ns |           ? |         ? | 380.83 ns |           |           | 147.61 ns |
+|          4  |   1.584 us |  1.053 us |   743.74 ns |  1.169 us | 659.48 ns |  85.80 ns |  86.07 ns | 141.57 ns |
+|          8  |   1.343 us | 706.87 ns |   498.56 ns | 870.97 ns | 433.12 ns |           |  90.79 ns | 146.25 ns |
+|         16  |   1.190 us | 727.96 ns |   467.14 ns | 724.64 ns | 380.83 ns |           |           | 147.61 ns |
 
 For other operations, `SmolStr`, `ArrayString`, `smallstr` and `istring` have performance comparable to `String`.
